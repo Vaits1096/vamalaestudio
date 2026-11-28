@@ -406,7 +406,7 @@ figure, h1, h2, h3, p { margin-top: 0; }
 .board__trow .board__label { padding-top: 2px; }
 .board__trow--head { padding-top: 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
 .board__trow--head small { display: block; margin-top: 3px; font-size: 0.66rem; font-weight: 400; letter-spacing: 0.02em; text-transform: none; }
-.board__title { margin: 0; writing-mode: vertical-rl; transform: rotate(180deg); font-family: "Permanent Marker", var(--font); font-size: clamp(3.6rem, 6.5vw, 6.6rem); font-weight: 400; line-height: 0.85; letter-spacing: 0.02em; text-align: right; text-transform: uppercase; color: #eae0cf; }
+.board__title { margin: 0; writing-mode: vertical-rl; transform: rotate(180deg); font-family: "Cormorant Unicase", Georgia, serif; font-size: clamp(3.6rem, 6.5vw, 6.6rem); font-weight: 400; line-height: 0.85; letter-spacing: 0.02em; text-align: right; text-transform: lowercase; color: #eae0cf; }
 /* La informacion, centrada en el recuadro y separada del titulo. */
 .board__rows { display: flex; flex-direction: column; justify-self: center; width: 100%; max-width: 420px; }
 .board__row { display: grid; grid-template-columns: minmax(118px, 0.8fr) minmax(0, 1.4fr); gap: 16px; align-items: center; padding: 20px 0; border-bottom: 1.5px solid #27140a; }
@@ -458,6 +458,8 @@ figure, h1, h2, h3, p { margin-top: 0; }
 .time-grid p { margin-bottom: 16px; }
 .time-grid strong { font-weight: 400; white-space: nowrap; }
 /* Grupo lleno: la etiqueta y el enlace a la lista de espera por WhatsApp. */
+/* La hora y "Completo" en la misma linea, sin partirse. */
+.slot-line { white-space: nowrap; }
 .slot-full { display: inline-block; margin-left: 6px; padding: 1px 7px; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream); background: var(--tobacco); border-radius: 3px; vertical-align: middle; }
 .waitlist-link { display: inline-block; margin-top: 4px; font-size: 0.78rem; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 /* Los dias sueltos y los bonos son informacion secundaria: van despues de la
