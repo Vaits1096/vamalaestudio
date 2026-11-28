@@ -585,7 +585,9 @@ figure, h1, h2, h3, p { margin-top: 0; }
 .gift-sample__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
 @media (max-width: 560px) { .gift-sample__cards { grid-template-columns: 1fr; } }
 .gift-sample figcaption { margin-top: 12px; text-align: center; font-size: 0.76rem; line-height: 1.4; color: var(--ink-soft); }
-.gift-page__lead { max-width: 60ch; margin-bottom: clamp(30px, 4vh, 44px); font-size: clamp(0.92rem, 1.1vw, 1.08rem); line-height: 1.5; }
+/* Titulo y texto de Regala arte, centrados. */
+.gift-page__intro { text-align: center; }
+.gift-page__lead { margin-inline: auto; max-width: 60ch; margin-bottom: clamp(30px, 4vh, 44px); font-size: clamp(0.92rem, 1.1vw, 1.08rem); line-height: 1.5; }
 
 .workshop-list { min-height: 100svh; }
 .workshop-list .section-shell { padding-top: clamp(88px, 9vh, 120px); padding-bottom: clamp(40px, 5vh, 60px); }
