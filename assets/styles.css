@@ -405,7 +405,7 @@ figure, h1, h2, h3, p { margin-top: 0; }
 .board__trow p { margin: 0; font-size: clamp(0.86rem, 1vw, 0.98rem); line-height: 1.45; }
 .board__trow .board__label { padding-top: 2px; }
 .board__trow--head { padding-top: 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
-.board__trow--head small { display: block; margin-top: 3px; font-size: 0.66rem; font-weight: 400; letter-spacing: 0.02em; text-transform: none; }
+.board__trow--head small { display: block; margin-top: 3px; font-size: 0.76rem; font-weight: 400; letter-spacing: 0.02em; text-transform: none; }
 /* El titulo arriba, centrado y sentado sobre la linea del recuadro, que sale de sus lados. */
 .board__title { justify-self: center; margin: calc(-1 * clamp(22px, 2.6vw, 36px) - 0.55em) 0 0; padding: 0 16px; font-family: "Cormorant Unicase", Georgia, serif; font-size: clamp(2.6rem, 3.6vw, 3.6rem); font-weight: 400; line-height: 1; letter-spacing: 0.02em; text-align: center; text-transform: lowercase; color: #eae0cf; background: var(--sage); }
 /* La informacion, centrada en el recuadro y separada del titulo. */
@@ -414,7 +414,7 @@ figure, h1, h2, h3, p { margin-top: 0; }
 .board__row:first-child { padding-top: 6px; }
 /* Solo los titulos grandes llevan la letra de rotulador; el resto, la de la web. */
 .board__label { margin: 0; font-size: clamp(0.95rem, 1.15vw, 1.1rem); font-weight: 700; line-height: 1.1; letter-spacing: 0.04em; text-transform: uppercase; color: #27140a; }
-.board__label small { display: block; margin-top: 6px; font-family: var(--font); font-size: 0.68rem; letter-spacing: 0.04em; text-transform: none; }
+.board__label small { display: block; margin-top: 6px; font-family: var(--font); font-size: 0.78rem; font-weight: 400; letter-spacing: 0.02em; text-transform: none; }
 .board__list { margin: 0; padding: 0; list-style: none; font-size: clamp(0.86rem, 1vw, 0.98rem); line-height: 1.45; }
 .board__list li::before { content: "- "; }
 /* Cada precio en una sola linea, sin que se parta. */
@@ -925,7 +925,7 @@ figure, h1, h2, h3, p { margin-top: 0; }
   .board__trow p { font-size: 0.76rem; }
   .board__trow .board__label { font-size: 0.7rem; letter-spacing: 0; }
   .board__trow--head { font-size: 0.66rem; }
-  .board__trow--head small { font-size: 0.6rem; }
+  .board__trow--head small { font-size: 0.68rem; }
   .waitlist-link { font-size: 0.72rem; }
   :root { --page-pad: 22px; }
   /* Con 2 y 3 columnas en pantalla estrecha, el hueco entre fotos se come el ancho. */
