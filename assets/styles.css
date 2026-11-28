@@ -580,6 +580,10 @@ figure, h1, h2, h3, p { margin-top: 0; }
 /* El ejemplo de tarjeta: se ve antes de elegir, para saber que se regala. */
 .gift-sample { max-width: 560px; margin: 0 auto clamp(32px, 4.5vh, 48px); }
 .gift-sample img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+/* Las dos tarjetas de ejemplo, una al lado de la otra (una debajo de otra en el movil). */
+.gift-sample--pair { max-width: 980px; }
+.gift-sample__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
+@media (max-width: 560px) { .gift-sample__cards { grid-template-columns: 1fr; } }
 .gift-sample figcaption { margin-top: 12px; text-align: center; font-size: 0.76rem; line-height: 1.4; color: var(--ink-soft); }
 .gift-page__lead { max-width: 60ch; margin-bottom: clamp(30px, 4vh, 44px); font-size: clamp(0.92rem, 1.1vw, 1.08rem); line-height: 1.5; }
 
