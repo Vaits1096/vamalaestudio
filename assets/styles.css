@@ -393,7 +393,7 @@ figure, h1, h2, h3, p { margin-top: 0; }
 .schedule-boards { min-height: 0; }
 .boards__shell { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); align-items: stretch; padding-top: calc(var(--header-height) + 56px); padding-bottom: 90px; }
 /* Cada tablon en su recuadro marron fino. */
-.board { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: clamp(20px, 3vw, 48px); padding: clamp(22px, 2.6vw, 36px) clamp(18px, 2.4vw, 34px); color: #27140a; border: 1.5px solid #27140a; }
+.board { display: grid; grid-template-columns: 1fr; align-items: start; row-gap: clamp(18px, 2vw, 26px); padding: clamp(22px, 2.6vw, 36px) clamp(18px, 2.4vw, 34px); color: #27140a; border: 1.5px solid #27140a; }
 /* Horarios en tabla: dia | adultos/as | ninos/as. */
 .board__table { display: flex; flex-direction: column; }
 .board__trow { display: grid; grid-template-columns: minmax(84px, 0.8fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; padding: 16px 0; border-bottom: 1.5px solid #27140a; }
@@ -406,9 +406,10 @@ figure, h1, h2, h3, p { margin-top: 0; }
 .board__trow .board__label { padding-top: 2px; }
 .board__trow--head { padding-top: 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
 .board__trow--head small { display: block; margin-top: 3px; font-size: 0.66rem; font-weight: 400; letter-spacing: 0.02em; text-transform: none; }
-.board__title { margin: 0; writing-mode: vertical-rl; transform: rotate(180deg); font-family: "Cormorant Unicase", Georgia, serif; font-size: clamp(3.6rem, 6.5vw, 6.6rem); font-weight: 400; line-height: 0.85; letter-spacing: 0.02em; text-align: right; text-transform: lowercase; color: #eae0cf; }
+/* El titulo arriba, centrado y sentado sobre la linea del recuadro, que sale de sus lados. */
+.board__title { justify-self: center; margin: calc(-1 * clamp(22px, 2.6vw, 36px) - 0.55em) 0 0; padding: 0 16px; font-family: "Cormorant Unicase", Georgia, serif; font-size: clamp(2.6rem, 3.6vw, 3.6rem); font-weight: 400; line-height: 1; letter-spacing: 0.02em; text-align: center; text-transform: lowercase; color: #eae0cf; background: var(--sage); }
 /* La informacion, centrada en el recuadro y separada del titulo. */
-.board__rows { display: flex; flex-direction: column; justify-self: center; width: 100%; max-width: 420px; }
+.board__rows { display: flex; flex-direction: column; width: 100%; }
 .board__row { display: grid; grid-template-columns: minmax(118px, 0.8fr) minmax(0, 1.4fr); gap: 16px; align-items: center; padding: 20px 0; border-bottom: 1.5px solid #27140a; }
 .board__row:first-child { padding-top: 6px; }
 /* Solo los titulos grandes llevan la letra de rotulador; el resto, la de la web. */
@@ -458,9 +459,9 @@ figure, h1, h2, h3, p { margin-top: 0; }
 .time-grid p { margin-bottom: 16px; }
 .time-grid strong { font-weight: 400; white-space: nowrap; }
 /* Grupo lleno: la etiqueta y el enlace a la lista de espera por WhatsApp. */
-/* La hora y "Completo" en la misma linea, sin partirse. */
-.slot-line { white-space: nowrap; }
-.slot-full { display: inline-block; margin-left: 6px; padding: 1px 7px; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream); background: var(--tobacco); border-radius: 3px; vertical-align: middle; }
+/* El grupo completo: su hora con un fondo marron suave, y "Completo" debajo. */
+.slot-highlight { padding: 1px 6px; margin-left: -6px; background: rgba(39, 20, 10, 0.14); border-radius: 3px; white-space: nowrap; }
+.slot-full { display: inline-block; margin-top: 4px; padding: 1px 7px; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream); background: var(--tobacco); border-radius: 3px; vertical-align: middle; }
 .waitlist-link { display: inline-block; margin-top: 4px; font-size: 0.78rem; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 /* Los dias sueltos y los bonos son informacion secundaria: van despues de la
    cuota mensual, con el titulo del tamano de "Adultos/as" y todo un punto mas
@@ -912,18 +913,12 @@ figure, h1, h2, h3, p { margin-top: 0; }
 @media (max-width: 560px) {
   /* En el movil, cada dia o tarifa encima de su lista. */
   .board__row { grid-template-columns: 1fr; gap: 8px; padding: 16px 0; }
-  .board__title { font-size: 2.8rem; }
+  .board__title { margin-top: calc(-18px - 0.55em); padding: 0 12px; font-size: 2.8rem; }
   .board__actions .outline-button { white-space: nowrap; padding-inline: 14px; }
   .board--tarifas .board__list { font-size: 0.8rem; }
   /* En el movil las tarifas pueden partirse, pero el precio nunca se separa. */
   .board--tarifas .board__list li { white-space: normal; }
   .board { padding: 18px 12px; column-gap: 14px; }
-  /* En el movil, el titulo arriba en horizontal y la informacion pegada a la izquierda. */
-  .board { grid-template-columns: 1fr; row-gap: 14px; }
-  /* El titulo se sienta sobre la linea de arriba del recuadro, que sale de sus
-     lados (como un rotulo): fondo verde para cortar la linea por detras. */
-  .board__title { writing-mode: horizontal-tb; transform: none; justify-self: center; margin-top: calc(-18px - 0.55em); padding: 0 12px; text-align: center; background: var(--sage); }
-  .board__rows { width: 100%; max-width: none; justify-self: stretch; margin-left: 0; }
   .board__trow > :nth-child(3) { padding-left: 6px; }
   .board__trow { grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr); gap: 6px; padding: 14px 0; }
   .board__trow p { font-size: 0.76rem; }
