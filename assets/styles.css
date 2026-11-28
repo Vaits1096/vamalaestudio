@@ -396,10 +396,10 @@ figure, h1, h2, h3, p { margin-top: 0; }
 .board { display: grid; grid-template-columns: 1fr; align-items: start; row-gap: clamp(18px, 2vw, 26px); padding: clamp(22px, 2.6vw, 36px) clamp(18px, 2.4vw, 34px); color: #27140a; border: 1.5px solid #27140a; }
 /* Horarios en tabla: dia | adultos/as | ninos/as. */
 .board__table { display: flex; flex-direction: column; }
-.board__trow { display: grid; grid-template-columns: minmax(84px, 0.8fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; padding: 16px 0; border-bottom: 1.5px solid #27140a; }
+.board__trow { display: grid; grid-template-columns: minmax(84px, 0.8fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px 20px; align-items: start; padding: 16px 0; border-bottom: 1.5px solid #27140a; }
 /* Una linea vertical separa adultos y ninos solo en la cabecera de la tabla;
    el resto de columnas se alinean con ella sin linea. */
-.board__trow > :nth-child(3) { padding-left: 12px; }
+.board__trow > :nth-child(3) { padding-left: 20px; }
 .board__trow--head > :nth-child(3) { align-self: stretch; border-left: 1.5px solid #27140a; }
 .board__table .board__trow:last-child { border-bottom: none; }
 .board__trow p { margin: 0; font-size: clamp(0.86rem, 1vw, 0.98rem); line-height: 1.45; }
@@ -459,9 +459,10 @@ figure, h1, h2, h3, p { margin-top: 0; }
 .time-grid p { margin-bottom: 16px; }
 .time-grid strong { font-weight: 400; white-space: nowrap; }
 /* Grupo lleno: la etiqueta y el enlace a la lista de espera por WhatsApp. */
-/* El grupo completo: su hora con un fondo marron suave, y "Completo" debajo. */
+/* El grupo completo: su hora con un fondo marron suave y "Completo" al lado. */
 .slot-highlight { padding: 1px 6px; margin-left: -6px; background: rgba(39, 20, 10, 0.14); border-radius: 3px; white-space: nowrap; }
-.slot-full { display: inline-block; margin-top: 4px; padding: 1px 7px; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream); background: var(--tobacco); border-radius: 3px; vertical-align: middle; }
+.slot-line { white-space: nowrap; }
+.slot-full { display: inline-block; margin-left: 4px; padding: 1px 7px; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream); background: var(--tobacco); border-radius: 3px; vertical-align: middle; }
 .waitlist-link { display: inline-block; margin-top: 4px; font-size: 0.78rem; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 /* Los dias sueltos y los bonos son informacion secundaria: van despues de la
    cuota mensual, con el titulo del tamano de "Adultos/as" y todo un punto mas
@@ -919,7 +920,7 @@ figure, h1, h2, h3, p { margin-top: 0; }
   /* En el movil las tarifas pueden partirse, pero el precio nunca se separa. */
   .board--tarifas .board__list li { white-space: normal; }
   .board { padding: 18px 12px; column-gap: 14px; }
-  .board__trow > :nth-child(3) { padding-left: 6px; }
+  .board__trow > :nth-child(3) { padding-left: 10px; }
   .board__trow { grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr); gap: 6px; padding: 14px 0; }
   .board__trow p { font-size: 0.76rem; }
   .board__trow .board__label { font-size: 0.7rem; letter-spacing: 0; }
