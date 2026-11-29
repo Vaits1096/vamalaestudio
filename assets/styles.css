@@ -926,6 +926,9 @@ figure, h1, h2, h3, p { margin-top: 0; }
   .board__trow .board__label { font-size: 0.7rem; letter-spacing: 0; }
   .board__trow--head { font-size: 0.66rem; }
   .board__trow--head small { font-size: 0.68rem; }
+  /* En el movil no cabe al lado: "Completo" baja debajo de la hora. */
+  .slot-line { white-space: normal; }
+  .slot-line .slot-full { display: table; margin: 4px 0 0; }
   .waitlist-link { font-size: 0.72rem; }
   :root { --page-pad: 22px; }
   /* Con 2 y 3 columnas en pantalla estrecha, el hueco entre fotos se come el ancho. */
