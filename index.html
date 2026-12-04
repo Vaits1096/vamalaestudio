@@ -28,8 +28,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Unicase:wght@400&display=swap" />
-    <link rel="stylesheet" href="assets/styles.css?v=200" />
-    <script src="assets/site.js?v=200" defer></script>
+    <link rel="stylesheet" href="assets/styles.css?v=201" />
+    <script src="assets/site.js?v=201" defer></script>
 
     <!-- Ficha del negocio para Google. Los horarios salen de las clases semanales;
          si cambian, hay que actualizarlos aquí además de en la sección Horarios. -->
@@ -292,6 +292,17 @@
                     <span role="columnheader">Adultos/as<small>Clases de 2h</small></span>
                     <span role="columnheader">Niños/as<small>Clases de 1h y media</small></span>
                   </div>
+                  <!-- Grupos nuevos: aparecen solos el domingo 6 de diciembre a las 19:30. -->
+                  <div class="board__trow" role="row" data-from="2026-12-06T19:30:00+01:00" hidden>
+                    <h3 class="board__label" role="rowheader">Lunes</h3>
+                    <p role="cell"></p>
+                    <p role="cell">17:30 a 19:00 <span class="slot-new">Nuevo*</span></p>
+                  </div>
+                  <div class="board__trow" role="row" data-from="2026-12-06T19:30:00+01:00" hidden>
+                    <h3 class="board__label" role="rowheader">Martes</h3>
+                    <p role="cell">11:00 a 13:00 <span class="slot-new">Nuevo*</span><br />17:00 a 19:00 <span class="slot-new">Nuevo*</span></p>
+                    <p role="cell"></p>
+                  </div>
                   <div class="board__trow" role="row">
                     <h3 class="board__label" role="rowheader">Miércoles</h3>
                     <p role="cell">19:15 a 21:15</p>
@@ -308,6 +319,7 @@
                     <p role="cell"></p>
                   </div>
                 </div>
+                <p class="board__note" data-from="2026-12-06T19:30:00+01:00" hidden>* Los grupos nuevos se abren con un mínimo de 4 personas.</p>
                 <div class="board__actions">
                   <button class="outline-button outline-button--light" type="button" data-calendar-toggle>Consulta el calendario</button>
                 </div>

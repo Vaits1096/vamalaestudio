@@ -27,7 +27,9 @@ const routes = {
 // Las fechas llevan su hora de Espana, asi que da igual donde este quien mira.
 (function applyWorkshopSchedule() {
   const now = Date.now();
-  const reached = (value) => now >= Date.parse(value);
+  // Con ?ver-nuevos en la direccion se ve ya como quedara, para revisarlo antes.
+  const preview = new URLSearchParams(window.location.search).has("ver-nuevos");
+  const reached = (value) => preview || now >= Date.parse(value);
   document.querySelectorAll("[data-until]").forEach((el) => { if (reached(el.dataset.until)) el.remove(); });
   document.querySelectorAll("[data-from]").forEach((el) => {
     if (reached(el.dataset.from)) el.hidden = false;

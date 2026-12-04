@@ -462,6 +462,10 @@ figure, h1, h2, h3, p { margin-top: 0; }
 /* El grupo completo: su hora con un fondo marron suave y "Completo" al lado. */
 .slot-highlight { padding: 1px 6px; margin-left: -6px; background: rgba(39, 20, 10, 0.14); border-radius: 3px; white-space: nowrap; }
 .slot-line { white-space: nowrap; }
+/* Grupos nuevos: etiqueta suave y nota al pie con el minimo de personas. */
+.slot-new { display: inline-block; margin-left: 4px; padding: 0 6px; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid #27140a; border-radius: 3px; vertical-align: middle; }
+.board__trow[hidden], .board__note[hidden] { display: none; }
+.board__note { margin: 12px 0 0; font-size: 0.78rem; }
 .slot-full { display: inline-block; margin-left: 4px; padding: 1px 7px; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream); background: var(--tobacco); border-radius: 3px; vertical-align: middle; }
 .waitlist-link { display: inline-block; margin-top: 4px; font-size: 0.78rem; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 /* Los dias sueltos y los bonos son informacion secundaria: van despues de la
