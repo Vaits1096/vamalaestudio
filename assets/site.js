@@ -25,6 +25,65 @@ const routes = {
 // Talleres que cambian solos a una hora: data-until desaparece, data-from aparece
 // y data-past-from pasa a "ya impartido" (en blanco y negro, al final de la lista).
 // Las fechas llevan su hora de Espana, asi que da igual donde este quien mira.
+// Ventana con todos los talleres realizados: uno cada vez, con flechas para pasar.
+function openPastModal(tiles) {
+  let index = 0;
+  const modal = document.createElement("div");
+  modal.className = "past-modal";
+  modal.setAttribute("role", "dialog");
+  modal.setAttribute("aria-modal", "true");
+  modal.setAttribute("aria-label", "Talleres realizados");
+  modal.innerHTML = `
+    <div class="past-modal__backdrop"></div>
+    <div class="past-modal__panel">
+      <button class="past-modal__close" type="button" aria-label="Cerrar">✕</button>
+      <p class="eyebrow past-modal__title">Talleres realizados</p>
+      <div class="past-modal__stage">
+        <button class="past-modal__nav" type="button" aria-label="Anterior">←</button>
+        <div class="past-modal__slide"></div>
+        <button class="past-modal__nav" type="button" aria-label="Siguiente">→</button>
+      </div>
+      <p class="past-modal__count"></p>
+    </div>`;
+  const slide = modal.querySelector(".past-modal__slide");
+  const count = modal.querySelector(".past-modal__count");
+  const [prev, next] = modal.querySelectorAll(".past-modal__nav");
+
+  function show(i) {
+    index = (i + tiles.length) % tiles.length;
+    const card = tiles[index].cloneNode(true);
+    card.hidden = false;
+    card.classList.remove("workshop-tile--more");
+    card.querySelector(".past-more")?.remove();
+    card.querySelectorAll("img[data-src]").forEach((img) => { img.src = img.dataset.src; });
+    card.classList.add("is-visible");
+    slide.replaceChildren(card);
+    count.textContent = `${index + 1} / ${tiles.length}`;
+  }
+
+  function close() {
+    modal.remove();
+    document.body.classList.remove("menu-open");
+    document.removeEventListener("keydown", onKey);
+  }
+  function onKey(event) {
+    if (event.key === "Escape") close();
+    if (event.key === "ArrowLeft") show(index - 1);
+    if (event.key === "ArrowRight") show(index + 1);
+  }
+
+  prev.addEventListener("click", () => show(index - 1));
+  next.addEventListener("click", () => show(index + 1));
+  modal.querySelector(".past-modal__close").addEventListener("click", close);
+  modal.querySelector(".past-modal__backdrop").addEventListener("click", close);
+  document.addEventListener("keydown", onKey);
+
+  document.body.appendChild(modal);
+  document.body.classList.add("menu-open");
+  show(0);
+  next.focus();
+}
+
 (function applyWorkshopSchedule() {
   const now = Date.now();
   // Con ?ver-nuevos en la direccion se ve ya como quedara, para revisarlo antes.
@@ -70,11 +129,7 @@ const routes = {
     more.type = "button";
     more.className = "past-more";
     more.textContent = "Ver más talleres realizados";
-    more.addEventListener("click", () => {
-      done.forEach((el) => { el.hidden = false; });
-      third.classList.remove("workshop-tile--more");
-      more.remove();
-    });
+    more.addEventListener("click", () => openPastModal(done));
     third.querySelector(".workshop-tile__media")?.appendChild(more);
   }
 })();
