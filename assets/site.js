@@ -35,18 +35,48 @@ const routes = {
     if (reached(el.dataset.from)) el.hidden = false;
     else el.remove();
   });
-  document.querySelectorAll("[data-past-from]").forEach((el) => {
-    if (!reached(el.dataset.pastFrom)) return;
+
+  // Talleres con fecha (data-date): al acabar ese dia, en la portada desaparecen
+  // y en la lista pasan a "Realizado", en blanco y negro, al final.
+  const isPast = (date) => now > Date.parse(`${date}T23:59:59+01:00`);
+  document.querySelectorAll(".upcoming [data-date]").forEach((el) => { if (isPast(el.dataset.date)) el.remove(); });
+
+  const list = document.querySelector('[data-view="talleres-y-monograficos"] .workshop-tiles');
+  if (!list) return;
+  list.querySelectorAll("a.workshop-tile[data-date]").forEach((el) => {
+    if (!isPast(el.dataset.date)) return;
     const past = document.createElement("div");
     past.className = "workshop-tile workshop-tile--sold";
     past.setAttribute("data-reveal", "");
+    past.dataset.date = el.dataset.date;
     past.innerHTML = el.innerHTML;
+    past.querySelector(".spots-left")?.remove();
     past.querySelector(".workshop-tile__media")?.insertAdjacentHTML("beforeend", '<span class="workshop-tile__badge">Realizado</span>');
     const meta = past.querySelector(".workshop-tile__meta");
     if (meta) meta.textContent = meta.textContent.split("·")[0].trim();
-    el.parentNode.appendChild(past);
-    el.remove();
+    el.replaceWith(past);
   });
+
+  // Los realizados, del mas reciente al mas antiguo. Se ven tres; el tercero
+  // lleva encima "Ver mas talleres realizados" y, al pulsarlo, salen todos.
+  const done = [...list.querySelectorAll(".workshop-tile--sold[data-date]")]
+    .sort((a, b) => b.dataset.date.localeCompare(a.dataset.date));
+  done.forEach((el) => list.appendChild(el));
+  if (done.length > 3) {
+    done.slice(3).forEach((el) => { el.hidden = true; });
+    const third = done[2];
+    third.classList.add("workshop-tile--more");
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "past-more";
+    more.textContent = "Ver más talleres realizados";
+    more.addEventListener("click", () => {
+      done.forEach((el) => { el.hidden = false; });
+      third.classList.remove("workshop-tile--more");
+      more.remove();
+    });
+    third.querySelector(".workshop-tile__media")?.appendChild(more);
+  }
 })();
 
 const menuButton = document.querySelector("[data-menu-toggle]");

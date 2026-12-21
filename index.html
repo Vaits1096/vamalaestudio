@@ -28,8 +28,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Unicase:wght@400&display=swap" />
-    <link rel="stylesheet" href="assets/styles.css?v=201" />
-    <script src="assets/site.js?v=201" defer></script>
+    <link rel="stylesheet" href="assets/styles.css?v=202" />
+    <script src="assets/site.js?v=202" defer></script>
 
     <!-- Ficha del negocio para Google. Los horarios salen de las clases semanales;
          si cambian, hay que actualizarlos aquí además de en la sección Horarios. -->
@@ -141,9 +141,9 @@
             <p class="eyebrow">Agenda</p>
             <h2 id="upcoming-title">Próximos talleres</h2>
             <div class="workshop-tiles">
-              <!-- data-until / data-from: el 21 de noviembre a las 00:00 (hora de Espana)
-                   sale el de pastel y entran los dos de diciembre. Lo hace site.js. -->
-              <a class="workshop-tile workshop-tile--poster" href="#/taller-pastel" data-until="2026-11-21T00:00:00+01:00">
+              <!-- Cada taller lleva su fecha (data-date): al dia siguiente desaparece
+                   solo de aqui y pasa a "Realizado" en la lista. Lo hace site.js. -->
+              <a class="workshop-tile workshop-tile--poster" href="#/taller-pastel" data-date="2026-11-21">
                 <span class="workshop-tile__media">
                   <img decoding="async" data-src="assets/images/taller-pastel.jpg" alt="Flor de cala morada pintada a lápiz pastel sobre fondo azul, con dos lápices al lado" />
                   <span class="workshop-poster">
@@ -155,7 +155,7 @@
                 <span class="workshop-tile__name">Taller pinta una flor a pastel</span>
                 <span class="workshop-tile__meta">50,00 €</span>
               </a>
-              <a class="workshop-tile workshop-tile--poster" href="#/taller-navidad" data-from="2026-11-21T00:00:00+01:00" hidden>
+              <a class="workshop-tile workshop-tile--poster" href="#/taller-navidad" data-date="2026-12-19">
                 <span class="workshop-tile__media">
                   <img decoding="async" data-src="assets/images/navidad-elfo.jpg?v=3" alt="Ilustración infantil de un elfo navideño con gorro verde y calcetines de rayas, junto a un regalo" />
                   <span class="workshop-poster">
@@ -167,7 +167,7 @@
                 <span class="workshop-tile__name">Taller de Navidad</span>
                 <span class="workshop-tile__meta">40,00 €</span>
               </a>
-              <a class="workshop-tile workshop-tile--poster" href="#/taller-mascota">
+              <a class="workshop-tile workshop-tile--poster" href="#/taller-mascota" data-date="2027-01-23">
                 <span class="workshop-tile__media">
                   <img decoding="async" data-src="assets/images/taller-mascota-cuadrada.jpg" alt="Retrato en acuarela de un perro pastor con la boca abierta, pintado sobre papel" />
                   <span class="workshop-poster">
@@ -387,43 +387,43 @@
             <p class="eyebrow">Agenda creativa</p>
             <h1 id="workshops-title">Talleres y monográficos</h1>
             <div class="workshop-tiles">
-              <a class="workshop-tile" href="#/taller-pastel" data-reveal data-past-from="2026-11-21T00:00:00+01:00">
+              <a class="workshop-tile" href="#/taller-pastel" data-reveal data-date="2026-11-21">
                 <span class="workshop-tile__media"><img decoding="async" data-src="assets/images/taller-pastel.jpg" alt="Flor de cala morada pintada a lápiz pastel sobre fondo azul, con dos lápices al lado" /></span>
                 <span class="workshop-tile__date">21 de noviembre</span>
                 <span class="workshop-tile__name">Pinta una flor a pastel</span>
                 <span class="workshop-tile__meta">Adultos/as · 50 €</span>
               </a>
-              <a class="workshop-tile" href="#/taller-tarjetas-navidenas" data-reveal data-past-from="2026-12-12T00:00:00+01:00">
+              <a class="workshop-tile" href="#/taller-tarjetas-navidenas" data-reveal data-date="2026-12-12">
                 <span class="workshop-tile__media"><img decoding="async" data-src="assets/images/navidad-tarjetas.jpg?v=3" alt="Tarjeta navideña con un abeto pintado en acuarela sobre papel artesanal, junto a pinceles" /></span>
                 <span class="workshop-tile__date">12 de diciembre</span>
                 <span class="workshop-tile__name">Tarjetas navideñas en acuarela</span>
                 <span class="workshop-tile__meta">Adultos/as · 50 €</span>
               </a>
-              <a class="workshop-tile" href="#/taller-navidad" data-reveal>
+              <a class="workshop-tile" href="#/taller-navidad" data-reveal data-date="2026-12-19">
                 <span class="workshop-tile__media"><img decoding="async" data-src="assets/images/navidad-elfo.jpg?v=3" alt="Ilustración infantil de un elfo navideño con gorro verde y calcetines de rayas, junto a un regalo" /></span>
                 <span class="workshop-tile__date">19 de diciembre</span>
                 <span class="workshop-tile__name">Taller de Navidad</span>
                 <span class="workshop-tile__meta">Niños/as · 40 €</span>
               </a>
-              <a class="workshop-tile" href="#/taller-mascota" data-reveal>
+              <a class="workshop-tile" href="#/taller-mascota" data-reveal data-date="2027-01-23">
                 <span class="workshop-tile__media"><img decoding="async" data-src="assets/images/taller-mascota-cuadrada.jpg" alt="Retrato en acuarela de un perro pastor con la boca abierta, pintado sobre papel" /></span>
                 <span class="workshop-tile__date">23 de enero</span>
                 <span class="workshop-tile__name">Pinta a tu mascota</span>
                 <span class="workshop-tile__meta">Adultos/as · 50 €</span>
               </a>
-              <a class="workshop-tile" href="#/taller-pareja" data-reveal>
+              <a class="workshop-tile" href="#/taller-pareja" data-reveal data-date="2027-02-13">
                 <span class="workshop-tile__media"><img decoding="async" data-src="assets/images/taller-pareja-cuadrada.jpg" alt="Ilustración en acuarela de una pareja con los ojos cerrados, unida por una rama de hojas azules" /></span>
                 <span class="workshop-tile__date">13 de febrero</span>
                 <span class="workshop-tile__name">Pinta en pareja</span>
                 <span class="workshop-tile__meta">Adultos/as · 90 € pareja</span>
               </a>
-              <a class="workshop-tile" href="#/taller-pascua" data-reveal>
+              <a class="workshop-tile" href="#/taller-pascua" data-reveal data-date="2027-03-13">
                 <span class="workshop-tile__media"><img decoding="async" data-src="assets/images/taller-pascua-cuadrada.jpg" alt="Huevo de Pascua pintado a mano con un petirrojo y ramas de hojas verdes" /></span>
                 <span class="workshop-tile__date">13 de marzo</span>
                 <span class="workshop-tile__name">Taller de Pascua</span>
                 <span class="workshop-tile__meta">Niños/as · 40 €</span>
               </a>
-              <a class="workshop-tile" href="#/taller-primavera" data-reveal>
+              <a class="workshop-tile" href="#/taller-primavera" data-reveal data-date="2027-04-10">
                 <span class="workshop-tile__media"><img decoding="async" data-src="assets/images/taller-primavera-cuadrada.jpg" alt="Amapolas pintadas en acuarela en tonos suaves, junto a una paleta de acuarelas" /></span>
                 <span class="workshop-tile__date">10 de abril</span>
                 <span class="workshop-tile__name">Pinta una flor en acuarela</span>
@@ -435,13 +435,13 @@
                 <span class="workshop-tile__name">Alejandro Rossemberg</span>
                 <span class="workshop-tile__meta">Adultos/as · Próximamente</span>
               </a>
-              <div class="workshop-tile workshop-tile--sold" data-reveal>
+              <div class="workshop-tile workshop-tile--sold" data-reveal data-date="2026-09-19">
                 <span class="workshop-tile__media"><img decoding="async" data-src="assets/images/taller-iniciacion.jpg" alt="Ilustraciones en acuarela de peces e insectos sobre fondos oscuros" /><span class="workshop-tile__badge">Realizado</span></span>
                 <span class="workshop-tile__date">19 de septiembre</span>
                 <span class="workshop-tile__name">Taller de iniciación a la acuarela</span>
                 <span class="workshop-tile__meta">Adultos/as</span>
               </div>
-              <div class="workshop-tile workshop-tile--sold" data-reveal>
+              <div class="workshop-tile workshop-tile--sold" data-reveal data-date="2026-10-31">
                 <span class="workshop-tile__media"><img decoding="async" data-src="assets/images/halloween-art.jpg" alt="Ilustración en acuarela de una casa encantada con fantasmas" /><span class="workshop-tile__badge">Realizado</span></span>
                 <span class="workshop-tile__date">31 de octubre</span>
                 <span class="workshop-tile__name">Taller especial de Halloween</span>
