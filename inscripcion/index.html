@@ -188,45 +188,46 @@
       <h2>2 · Qué grupo o grupos</h2>
             <p class="ayuda">Toca el día que te venga bien para ver sus horarios. Puedes elegir más de uno.</p>
       <details class="dia">
+        <summary><b>Lunes</b><span class="cuenta">1 horario</span></summary>
+        <div class="ops">
+          <div class="op">
+          <input type="checkbox" name="grupo" id="g0" value="GET-L1" autocomplete="off">
+          <label for="g0"><b>Lunes · 17:30 – 19:00</b><span>Niños · GET-L1</span></label>
+        </div>
+        </div>
+      </details>
+      <details class="dia">
+        <summary><b>Martes</b><span class="cuenta">1 horario</span></summary>
+        <div class="ops">
+          <div class="op">
+          <input type="checkbox" name="grupo" id="g1" value="GET-M1" autocomplete="off">
+          <label for="g1"><b>Martes · 17:00 – 19:00</b><span>Adultos · GET-M1</span></label>
+        </div>
+        </div>
+      </details>
+      <details class="dia">
         <summary><b>Miércoles</b><span class="cuenta">2 horarios</span></summary>
         <div class="ops">
           <div class="op">
-          <input type="checkbox" name="grupo" id="g0" value="GET-X1" autocomplete="off">
-          <label for="g0"><b>Miércoles · 17:30 – 19:00</b><span>Niños · GET-X1</span></label>
+          <input type="checkbox" name="grupo" id="g2" value="GET-X1" autocomplete="off">
+          <label for="g2"><b>Miércoles · 17:30 – 19:00</b><span>Niños · GET-X1</span></label>
         </div>
           <div class="op">
-          <input type="checkbox" name="grupo" id="g1" value="GET-X2" autocomplete="off">
-          <label for="g1"><b>Miércoles · 19:15 – 21:15</b><span>Adultos · GET-X2</span></label>
+          <input type="checkbox" name="grupo" id="g3" value="GET-X2" autocomplete="off">
+          <label for="g3"><b>Miércoles · 19:15 – 21:15</b><span>Adultos · GET-X2</span></label>
         </div>
         </div>
       </details>
       <details class="dia">
-        <summary><b>Jueves</b><span class="cuenta">3 horarios</span></summary>
+        <summary><b>Jueves</b><span class="cuenta">2 horarios</span></summary>
         <div class="ops">
           <div class="op">
-          <input type="checkbox" name="grupo" id="g2" value="GET-J1" autocomplete="off">
-          <label for="g2"><b>Jueves · 10:00 – 12:00</b><span>Adultos · GET-J1</span></label>
+          <input type="checkbox" name="grupo" id="g4" value="GET-J2" autocomplete="off">
+          <label for="g4"><b>Jueves · 17:00 – 18:30</b><span>Niños · GET-J2</span></label>
         </div>
           <div class="op">
-          <input type="checkbox" name="grupo" id="g3" value="GET-J2" autocomplete="off">
-          <label for="g3"><b>Jueves · 17:00 – 18:30</b><span>Niños · GET-J2</span></label>
-        </div>
-          <div class="op">
-          <input type="checkbox" name="grupo" id="g4" value="GET-J3" autocomplete="off">
-          <label for="g4"><b>Jueves · 18:45 – 20:45</b><span>Adultos · GET-J3</span></label>
-        </div>
-        </div>
-      </details>
-      <details class="dia">
-        <summary><b>Viernes</b><span class="cuenta">2 horarios</span></summary>
-        <div class="ops">
-          <div class="op">
-          <input type="checkbox" name="grupo" id="g5" value="GET-V1" autocomplete="off">
-          <label for="g5"><b>Viernes · 10:00 – 12:00</b><span>Adultos · GET-V1</span></label>
-        </div>
-          <div class="op">
-          <input type="checkbox" name="grupo" id="g6" value="GET-V2" autocomplete="off">
-          <label for="g6"><b>Viernes · 17:00 – 18:30</b><span>Niños · GET-V2</span></label>
+          <input type="checkbox" name="grupo" id="g5" value="GET-J3" autocomplete="off">
+          <label for="g5"><b>Jueves · 18:45 – 20:45</b><span>Adultos · GET-J3</span></label>
         </div>
         </div>
       </details>
@@ -364,7 +365,7 @@
    Si lo dejas vacio, WhatsApp preguntara a quien enviarlo. */
 const MOVIL_ESTUDIO = "34649599775";
 const SEDE = "Getxo";
-const GRUPOS = {"GET-X1":"Miércoles 17:00 – 18:30", "GET-X2":"Miércoles 18:45 – 20:15", "GET-J1":"Jueves 10:00 – 12:00", "GET-J2":"Jueves 17:00 – 18:30", "GET-J3":"Jueves 18:45 – 20:45", "GET-V1":"Viernes 10:00 – 12:00", "GET-V2":"Viernes 17:00 – 18:30"};
+const GRUPOS = {"GET-L1": "Lunes 17:30 – 19:00", "GET-M1": "Martes 17:00 – 19:00", "GET-X1": "Miércoles 17:30 – 19:00", "GET-X2": "Miércoles 19:15 – 21:15", "GET-J2": "Jueves 17:00 – 18:30", "GET-J3": "Jueves 18:45 – 20:45"};
 
 const $ = id => document.getElementById(id);
 const val = id => ($(id) && $(id).value || "").trim();
