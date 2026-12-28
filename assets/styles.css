@@ -464,6 +464,8 @@ figure, h1, h2, h3, p { margin-top: 0; }
 .slot-line { white-space: nowrap; }
 /* Grupos nuevos: etiqueta suave y nota al pie con el minimo de personas. */
 .slot-new { display: inline-block; margin-left: 4px; padding: 0 6px; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid #27140a; border-radius: 3px; vertical-align: middle; }
+/* Aviso de cuantas personas faltan para abrir un grupo nuevo, bajo su hora. */
+.slot-missing { display: block; width: fit-content; margin-top: 4px; padding: 2px 7px; font-size: 0.74rem; line-height: 1.3; background: rgba(39, 20, 10, 0.14); border-radius: 3px; }
 .board__trow[hidden], .board__note[hidden] { display: none; }
 .board__note { margin: 12px 0 0; font-size: 0.78rem; }
 .slot-full { display: inline-block; margin-left: 4px; padding: 1px 7px; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream); background: var(--tobacco); border-radius: 3px; vertical-align: middle; }
