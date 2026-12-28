@@ -116,21 +116,22 @@ function openPastModal(tiles) {
     el.replaceWith(past);
   });
 
-  // Los realizados, del mas reciente al mas antiguo. Se ven tres; el tercero
-  // lleva encima "Ver mas talleres realizados" y, al pulsarlo, salen todos.
+  // Los realizados, del mas reciente al mas antiguo. En la lista solo se ve la
+  // foto del ultimo, con "Ver mas talleres realizados" encima; al pulsarlo se
+  // abre la ventana con todos.
   const done = [...list.querySelectorAll(".workshop-tile--sold[data-date]")]
     .sort((a, b) => b.dataset.date.localeCompare(a.dataset.date));
   done.forEach((el) => list.appendChild(el));
-  if (done.length > 3) {
-    done.slice(3).forEach((el) => { el.hidden = true; });
-    const third = done[2];
-    third.classList.add("workshop-tile--more");
+  if (done.length) {
+    done.slice(1).forEach((el) => { el.hidden = true; });
+    const cover = done[0];
+    cover.classList.add("workshop-tile--more");
     const more = document.createElement("button");
     more.type = "button";
     more.className = "past-more";
     more.textContent = "Ver más talleres realizados";
     more.addEventListener("click", () => openPastModal(done));
-    third.querySelector(".workshop-tile__media")?.appendChild(more);
+    cover.querySelector(".workshop-tile__media")?.appendChild(more);
   }
 })();
 

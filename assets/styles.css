@@ -620,10 +620,11 @@ figure, h1, h2, h3, p { margin-top: 0; }
 /* "Realizado" cruza la imagen por la mitad, en una banda blanca translucida. */
 .workshop-tile--sold .workshop-tile__media { position: relative; }
 .workshop-tile__badge { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); padding: 10px 0; background: rgba(255, 255, 255, 0.55); color: var(--ink); font-size: 0.82rem; letter-spacing: 0.22em; text-transform: uppercase; }
-/* El tercer realizado lleva encima el boton para ver todos los demas. */
+/* El ultimo realizado, el unico a la vista, lleva encima el boton para verlos todos. */
 .workshop-tile--more .workshop-tile__badge { display: none; }
 .past-more { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; padding: 12px; font: inherit; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cream); background: rgba(39, 20, 10, 0.62); border: 0; border-radius: 16px; cursor: pointer; }
 .past-more:hover { background: rgba(39, 20, 10, 0.75); }
+@media (max-width: 560px) { .past-more { padding: 6px; font-size: 0.68rem; letter-spacing: 0.06em; } }
 /* Ventana de talleres realizados: en mitad de la pantalla, con el fondo oscurecido. */
 .past-modal { position: fixed; z-index: 110; inset: 0; display: grid; place-items: center; padding: 20px; }
 .past-modal__backdrop { position: absolute; inset: 0; background: rgba(39, 20, 10, 0.6); backdrop-filter: blur(2px); }
