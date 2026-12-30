@@ -300,7 +300,7 @@ const CALENDAR_CLOSED_RANGES = [
   ["2026-12-24", "2026-12-27"],
   ["2026-12-30", "2027-01-03"],
   ["2027-01-06", "2027-01-06"],
-  ["2027-03-24", "2027-03-28"], // Semana Santa: el lunes 29 hay clase
+  ["2027-03-22", "2027-03-28"], // Semana Santa: el lunes 29 hay clase
 ];
 // Cada taller lleva su nombre y su ficha: el calendario no solo marca el día,
 // también dice de qué taller se trata y enlaza con toda la información.
