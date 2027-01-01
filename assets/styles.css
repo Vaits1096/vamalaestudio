@@ -743,9 +743,7 @@ figure, h1, h2, h3, p { margin-top: 0; }
 
 .encargo-actions { display: flex; flex-direction: column; gap: 14px; margin-top: 30px; max-width: 360px; }
 
-.encargo-weddings { max-width: 360px; margin: 34px auto 0; padding-top: 22px; border-top: 1px solid var(--line); }
-.encargo-weddings h2 { margin-bottom: 6px; font-size: 1rem; font-weight: 700; }
-.encargo-weddings p { margin-bottom: 14px; font-size: 0.9rem; line-height: 1.4; }
+.encargo-gallery-link { align-self: center; margin-top: 10px; }
 
 /* Bodas: retratos en directo e invitaciones, foto a un lado y texto al otro. */
 .wedding-block { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(36px, 7vw, 110px); align-items: center; margin-top: clamp(50px, 8vh, 90px); }
