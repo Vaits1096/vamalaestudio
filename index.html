@@ -28,8 +28,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Unicase:wght@400&display=swap" />
-    <link rel="stylesheet" href="assets/styles.css?v=207" />
-    <script src="assets/site.js?v=207" defer></script>
+    <link rel="stylesheet" href="assets/styles.css?v=208" />
+    <script src="assets/site.js?v=208" defer></script>
 
     <!-- Ficha del negocio para Google. Los horarios salen de las clases semanales;
          si cambian, hay que actualizarlos aquí además de en la sección Horarios. -->
@@ -826,6 +826,65 @@
                 <a class="outline-button outline-button--wide" href="#/encargo-formulario">→ Empezar mi encargo</a>
                 <a class="outline-button outline-button--wide outline-button--light" href="#/encargo-galeria">Una pequeña muestra de mi galería</a>
               </div>
+              <div class="encargo-weddings">
+                <h2>¿Os casáis?</h2>
+                <p>También pinto retratos en directo en bodas e ilustro invitaciones.</p>
+                <a class="text-link" href="#/bodas">Ver bodas <span>↗</span></a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="view" data-view="bodas" hidden>
+        <section class="subpage weddings-page panel panel--cream" aria-labelledby="bodas-title">
+          <div class="section-shell section-shell--subpage">
+            <div class="page-heading" data-reveal>
+              <a class="back-link" href="#/encargo">← Volver a encargos</a>
+              <h1 id="bodas-title">Bodas</h1>
+              <p class="page-lead">Retratos en directo para vuestros invitados/as e invitaciones ilustradas en acuarela.</p>
+            </div>
+
+            <div class="wedding-block">
+              <!-- De momento, las acuarelas: cambiar por la foto de un retrato cuando la haya. -->
+              <figure class="wedding-block__image wedding-block__image--paints" data-reveal>
+                <img decoding="async" data-src="assets/images/encargos/ilustracion-03.jpg" alt="Caja de acuarelas abierta con un pincel, junto a una acuarela de montañas" />
+              </figure>
+              <div class="wedding-block__copy" data-reveal>
+                <h2>Retratos en directo</h2>
+                <p>Monto mi mesa de acuarelas en vuestra boda y pinto a vuestros invitados/as, solos o de dos en dos. Cada uno se lleva su lámina original a casa.</p>
+                <ol class="wedding-steps">
+                  <li><strong>Me siento en un rincón</strong> de la celebración con mi mesa de acuarelas.</li>
+                  <li><strong>Pinto a vuestros invitados/as</strong> en unos 15 minutos por lámina.</li>
+                  <li><strong>Se llevan su lámina</strong>, pintada a mano en papel de 10 × 15 cm.</li>
+                </ol>
+                <dl class="event-facts">
+                  <div><dt>2 horas</dt><dd>Hasta 8 láminas</dd></div>
+                  <div><dt>3 horas</dt><dd>Hasta 12 láminas</dd></div>
+                  <div><dt>4 horas</dt><dd>Hasta 16 láminas</dd></div>
+                </dl>
+                <p class="wedding-price">Desde 290 €, IVA incluido.</p>
+              </div>
+            </div>
+
+            <div class="wedding-block wedding-block--reverse">
+              <figure class="wedding-block__image" data-reveal>
+                <img decoding="async" data-src="assets/images/bodas-invitaciones.jpg" alt="Invitación de boda ilustrada en acuarela, con su tarjeta atada con cordel y un sobre verde salvia con lazo granate" />
+              </figure>
+              <div class="wedding-block__copy" data-reveal>
+                <h2>Invitaciones ilustradas</h2>
+                <p>Creo una ilustración original en acuarela para vosotros/as y diseño con ella la invitación, lista para imprenta. También puedo preparar a juego el save the date, el menú o el mapa del enlace.</p>
+                <p>Contadme cómo os la imagináis y os paso el presupuesto.</p>
+              </div>
+            </div>
+
+            <div class="wedding-contact" data-reveal>
+              <h2>¿Os casáis?</h2>
+              <p>Escribidme con la fecha, el lugar y cuántos/as seréis, y os mando toda la información.</p>
+              <div class="wedding-contact__actions">
+                <a class="outline-button" href="https://wa.me/34649599775?text=Hola%20Valeria%2C%20nos%20casamos%20y%20nos%20gustar%C3%ADa%20tener%20m%C3%A1s%20informaci%C3%B3n.%0AFecha%3A%20%0ALugar%3A%20%0AN%C3%BAmero%20aproximado%20de%20invitados%2Fas%3A%20" target="_blank" rel="noreferrer">Escribir por WhatsApp</a>
+                <a class="outline-button outline-button--light" href="#/encargo-formulario">Rellenar el formulario</a>
+              </div>
             </div>
           </div>
         </section>
@@ -905,6 +964,8 @@
                 <div class="radio-options">
                   <label class="radio-chip"><input type="radio" name="tipo" value="Ilustración" required /><span>Ilustración</span></label>
                   <label class="radio-chip"><input type="radio" name="tipo" value="Cuadro" /><span>Cuadro</span></label>
+                  <label class="radio-chip"><input type="radio" name="tipo" value="Retratos en directo para una boda" /><span>Retratos en directo para una boda</span></label>
+                  <label class="radio-chip"><input type="radio" name="tipo" value="Invitaciones de boda" /><span>Invitaciones de boda</span></label>
                   <label class="radio-chip"><input type="radio" name="tipo" value="No lo tengo claro, necesito asesoramiento" /><span>No lo tengo claro, necesito asesoramiento</span></label>
                 </div>
               </fieldset>

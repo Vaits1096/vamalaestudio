@@ -18,6 +18,7 @@ const routes = {
   "/taller-primavera": { view: "taller-primavera", title: "Taller pinta una flor en acuarela · VAMALA Getxo" },
   "/regala-arte": { view: "regala-arte", title: "Tarjetas regalo · VAMALA Estudio Creativo" },
   "/encargo": { view: "encargo", title: "Quiero un encargo · VAMALA" },
+  "/bodas": { view: "bodas", title: "Retratos en directo e invitaciones de boda · VAMALA" },
   "/encargo-formulario": { view: "encargo-formulario", title: "Cuéntame tu idea · VAMALA" },
   "/encargo-galeria": { view: "encargo-galeria", title: "Una pequeña muestra de mi galería · VAMALA" },
 };
